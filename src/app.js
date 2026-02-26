@@ -6,6 +6,12 @@ require('dotenv').config();
 
 const app = express();
 
+// --- RUTA DE SALUD (HEALTH CHECK) ---
+// La ponemos al principio de todo para que sea ultra rápida
+app.get('/ping', (req, res) => {
+    res.status(200).send('pong');
+});
+
 // --- CONFIGURACIÓN DE MOTOR DE VISTAS (TWIG) ---
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'twig');
@@ -21,8 +27,9 @@ app.use(session({
     resave: false,
     saveUninitialized: true,
     cookie: { 
-        secure: false, // Cambiar a true si usas HTTPS en el deploy final
-        maxAge: 1000 * 60 * 60 * 24 // Duración: 1 día
+            // En Render (producción) conviene que sea true si usas HTTPS
+            secure: process.env.NODE_ENV === 'production', 
+            maxAge: 1000 * 60 * 60 * 24 
     }
 }));
 
