@@ -5,6 +5,7 @@ const twig = require('twig');
 require('dotenv').config();
 
 const app = express();
+app.set('trust proxy', 1);
 
 // --- RUTA DE SALUD (HEALTH CHECK) ---
 // La ponemos al principio de todo para que sea ultra rápida
@@ -23,13 +24,14 @@ app.use(express.static(path.join(__dirname, '../public'))); // Archivos estátic
 
 // --- CONFIGURACIÓN DE SESIONES ---
 app.use(session({
-    secret: process.env.SESSION_SECRET, // Usamos la variable de tu .env
+    secret: process.env.SESSION_SECRET,
     resave: false,
-    saveUninitialized: true,
+    saveUninitialized: false, // Cambiado a false para evitar sesiones vacías
+    proxy: true,              // Agregado para indicar que hay un proxy
     cookie: { 
-            // En Render (producción) conviene que sea true si usas HTTPS
-            secure: process.env.NODE_ENV === 'production', 
-            maxAge: 1000 * 60 * 60 * 24 
+        secure: process.env.NODE_ENV === 'production', 
+        sameSite: 'lax',      // Permite que la cookie se mantenga al navegar
+        maxAge: 1000 * 60 * 60 * 24 
     }
 }));
 
