@@ -1,0 +1,79 @@
+{% extends 'layout.twig' %}
+
+{% block body %}
+<div class="row mb-4">
+    <div class="col-md-12 d-flex justify-content-between align-items-center">
+        <h2><i class="bi bi-speedometer2"></i> Resumen de Gastos</h2>
+        <div class="btn-group">
+            <a href="/gastos/nuevo" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> Nuevo Gasto
+            </a>
+            <a href="/precios" class="btn btn-success">
+                <i class="bi bi-tag"></i> Ver Precios
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card bg-white shadow-sm border-0">
+            <div class="card-body">
+                <h6 class="text-muted">Total del Mes</h6>
+                <h3 class="mb-0 text-primary">$ {{ totalMes|default('0.00') }}</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="card-title mb-0">Últimos Movimientos</h5>
+            <a href="/exportar/pdf" class="btn btn-sm btn-outline-danger">
+                <i class="bi bi-file-pdf"></i> Exportar
+            </a>
+        </div>
+        
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Monto</th>
+                        <th>Destinatario</th>
+                        <th>Medio</th>
+                        <th>Categoría</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for gasto in gastos %}
+                    <tr>
+                        <td>{{ gasto.fecha }}</td>
+                        <td class="fw-bold text-dark">${{ gasto.monto }}</td>
+                        <td>{{ gasto.destinatario }}</td>
+                        <td>
+                            <span class="badge rounded-pill bg-info text-dark">
+                                {{ gasto.medio_pago }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="text-muted small">
+                                <i class="bi bi-bookmark"></i> {{ gasto.categorias.nombre }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center text-muted py-5">
+                            <i class="bi bi-info-circle fs-2 d-block mb-2"></i>
+                            No hay gastos registrados aún.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
