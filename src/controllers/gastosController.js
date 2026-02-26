@@ -141,7 +141,78 @@ const gastosController = {
 
         if (error) return res.send("Error guardando precio");
         res.redirect('/precios');
-    }
+    },
+    exportarPDF: async (req, res, next) => {
+        try {
+            // 1. Validar si existe la sesión del usuario (Juan Manuel Natello)
+            if (!req.session || !req.session.user) {
+                console.error("Sesión perdida tras reinicio del servidor");
+                // Usamos 401 porque es un error de autenticación
+                return res.status(401).render('500.twig', { 
+                    title: 'Sesión Expirada',
+                    mensaje: "Tu sesión ha expirado (posible reinicio del servidor). Por favor, volvé a iniciar sesión." 
+                });
+            }
+
+            const userId = req.session.user.id;
+            const PDFDocument = require('pdfkit');
+
+            // 2. Traer datos de Supabase filtrados por el usuario actual
+            const { data: gastos, error } = await supabase
+                .from('gastos')
+                .select('*, categorias(nombre)')
+                .eq('user_id', userId)
+                .order('fecha', { ascending: false });
+
+            // Manejo de error de base de datos
+            if (error) {
+                console.error("Error al obtener datos de Supabase:", error);
+                return res.status(500).render('500.twig', { 
+                    title: 'Error de Datos',
+                    mensaje: "No pudimos conectar con la base de datos para generar el PDF." 
+                });
+            }
+
+            // 3. Iniciar la generación del PDF
+            const doc = new PDFDocument();
+            const filename = `Reporte_Gastos_${Date.now()}.pdf`;
+
+            // Configurar cabeceras de respuesta para descarga
+            res.setHeader('Content-disposition', `attachment; filename="${filename}"`);
+            res.setHeader('Content-type', 'application/pdf');
+
+            doc.pipe(res);
+
+            // Estilo del Reporte
+            doc.fontSize(22).text('Reporte de Gastos Personales', { align: 'center' });
+            doc.moveDown();
+            doc.fontSize(10).text(`Generado por: ${req.session.user.email || 'Usuario'}`);
+            doc.text(`Fecha: ${new Date().toLocaleDateString()}`);
+            doc.moveDown();
+            doc.text('------------------------------------------------------------');
+            doc.moveDown();
+
+            // Verificar si hay gastos para mostrar
+            if (!gastos || gastos.length === 0) {
+                doc.fontSize(12).text('No se encontraron registros de gastos.');
+            } else {
+                gastos.forEach(g => {
+                    doc.fontSize(12).text(`${new Date(g.fecha).toLocaleDateString()} - ${g.destinatario}`, { bold: true });
+                    doc.fontSize(10).text(`Monto: $${g.monto} | Pago: ${g.medio_pago}`);
+                    doc.text(`Categoría: ${g.categorias ? g.categorias.nombre : 'N/A'}`);
+                    doc.moveDown(0.5);
+                });
+            }
+
+            doc.end();
+
+        } catch (err) {
+            // Al usar next(err), Express redirige automáticamente a tu middleware de 500.twig
+            console.error("Error fatal en el controlador de PDF:", err);
+            next(err);
+        }
+    },
+
 };
 
 module.exports = gastosController;

@@ -35,45 +35,45 @@
             </a>
         </div>
         
-        <div class="table-responsive">
-            <table class="table table-hover align-middle">
-                <thead class="table-light">
-                    <tr>
-                        <th>Fecha</th>
-                        <th>Monto</th>
-                        <th>Destinatario</th>
-                        <th>Medio</th>
-                        <th>Categoría</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for gasto in gastos %}
-                    <tr>
-                        <td>{{ gasto.fecha }}</td>
-                        <td class="fw-bold text-dark">${{ gasto.monto }}</td>
-                        <td>{{ gasto.destinatario }}</td>
-                        <td>
-                            <span class="badge rounded-pill bg-info text-dark">
-                                {{ gasto.medio_pago }}
-                            </span>
-                        </td>
-                        <td>
-                            <span class="text-muted small">
-                                <i class="bi bi-bookmark"></i> {{ gasto.categorias.nombre }}
-                            </span>
-                        </td>
-                    </tr>
-                    {% else %}
-                    <tr>
-                        <td colspan="5" class="text-center text-muted py-5">
-                            <i class="bi bi-info-circle fs-2 d-block mb-2"></i>
-                            No hay gastos registrados aún.
-                        </td>
-                    </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
-        </div>
+<div class="table-responsive">
+    <table class="table table-stack table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Fecha</th>
+                <th>Monto</th>
+                <th>Destinatario</th>
+                <th>Medio</th>
+                <th>Categoría</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for gasto in gastos %}
+            <tr>
+                <td data-label="Fecha">{{ gasto.fecha|date("d/m/Y") }}</td>
+                <td data-label="Monto" class="fw-bold text-dark">${{ gasto.monto }}</td>
+                <td data-label="Destinatario">{{ gasto.destinatario }}</td>
+                <td data-label="Medio">
+                    <span class="badge rounded-pill bg-info text-dark">
+                        {{ gasto.medio_pago }}
+                    </span>
+                </td>
+                <td data-label="Categoría">
+                    <span class="text-muted small">
+                        <i class="bi bi-bookmark"></i> {{ gasto.categorias.nombre }}
+                    </span>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5" class="text-center text-muted py-5">
+                    <i class="bi bi-info-circle fs-2 d-block mb-2"></i>
+                    No hay gastos registrados aún.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
     </div>
 </div>
 {% endblock %}

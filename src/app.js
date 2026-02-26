@@ -26,6 +26,8 @@ app.use(session({
     }
 }));
 
+
+
 // --- VARIABLE GLOBAL PARA VISTAS ---
 // Esto permite saber si hay un usuario logueado en cualquier archivo .twig
 app.use((req, res, next) => {
@@ -33,9 +35,27 @@ app.use((req, res, next) => {
     next();
 });
 
+
 // --- RUTAS (Las crearemos a continuación) ---
 const indexRouter = require('./routes/index');
 app.use('/', indexRouter);
+
+// Este captura rutas que no existen
+app.use((req, res) => {
+    res.status(404).render('404.twig', { 
+        title: 'No encontrado' 
+    });
+});
+
+// Este captura errores de código o de Supabase (next(err))
+app.use((err, req, res, next) => {
+    console.error(err.stack);
+    res.status(500).render('500.twig', { 
+        title: 'Error interno',
+        mensaje: err.message 
+    });
+});
+
 
 // --- INICIO DEL SERVIDOR ---
 const PORT = process.env.PORT || 3000;

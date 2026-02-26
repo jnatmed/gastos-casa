@@ -10,6 +10,47 @@
         body { background-color: #f8f9fa; }
         .navbar-brand { font-weight: bold; }
         .card { border-radius: 12px; }
+        @media (max-width: 768px) {
+            .table-stack thead {
+                display: none; /* Escondemos los encabezados originales */
+            }
+
+            .table-stack, .table-stack tbody, .table-stack tr, .table-stack td {
+                display: block;
+                width: 100%;
+            }
+
+            .table-stack tr {
+                margin-bottom: 1rem;
+                border: 1px solid #dee2e6;
+                border-radius: 8px;
+                padding: 0.5rem;
+                background: #fff;
+            }
+
+            .table-stack td {
+                text-align: right;
+                padding-left: 50%;
+                position: relative;
+                border: none;
+                border-bottom: 1px solid #eee;
+            }
+
+            .table-stack td:last-child {
+                border-bottom: 0;
+            }
+
+            /* Insertamos el nombre de la columna a la izquierda */
+            .table-stack td:before {
+                content: attr(data-label);
+                position: absolute;
+                left: 10px;
+                width: 45%;
+                font-weight: bold;
+                text-align: left;
+                color: #6c757d;
+            }
+        }        
     </style>
 </head>
 <body>

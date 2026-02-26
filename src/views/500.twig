@@ -1,0 +1,21 @@
+{# views/500.twig #}
+{% extends "layout.twig" %}
+
+{% block body %} {# CAMBIADO DE 'content' A 'body' PARA QUE COINCIDA #}
+<div class="container text-center" style="margin-top: 50px;">
+    <div class="card shadow p-5">
+        <h1 class="text-danger display-4">
+            <i class="bi bi-exclamation-triangle-fill"></i> Error
+        </h1>
+        <h3 class="mt-3">{{ title }}</h3>
+        <div class="alert alert-warning mt-4">
+            <p class="mb-0">{{ mensaje }}</p>
+        </div>
+        <div class="mt-4">
+            <a href="/" class="btn btn-primary">
+                <i class="bi bi-arrow-left-circle"></i> Volver al Inicio
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

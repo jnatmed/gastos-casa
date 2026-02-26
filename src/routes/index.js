@@ -16,5 +16,6 @@ router.get('/gastos/nuevo', authMiddleware, gastosController.formNuevoGasto);
 router.post('/gastos/guardar', authMiddleware, gastosController.guardar);
 router.get('/precios/nuevo', authMiddleware, gastosController.formNuevoPrecio);
 router.post('/precios/guardar', authMiddleware, gastosController.guardarPrecio);
+router.get('/exportar/pdf', gastosController.exportarPDF);
 
 module.exports = router;
